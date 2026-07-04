@@ -1,0 +1,574 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@400;600;800;900&display=swap');
+
+/* ==========================================
+   NEOBRUTALIST DESIGN SYSTEM (PREMIUM)
+   ========================================== */
+
+:root {
+  /* HSL Palette (Light Mode Default) */
+  --bg-h: 60;
+  --bg-s: 30%;
+  --bg-l: 96%;
+  --background: var(--bg-h) var(--bg-s) var(--bg-l); /* #f6f6f0 warm raw paper look */
+
+  --fg-h: 0;
+  --fg-s: 0%;
+  --fg-l: 0%;
+  --foreground: var(--fg-h) var(--fg-s) var(--fg-l); /* #000000 */
+
+  --border-h: 0;
+  --border-s: 0%;
+  --border-l: 0%;
+  --border: var(--border-h) var(--border-s) var(--border-l); /* #000000 */
+
+  /* Saturated Neobrutalist Vibrants */
+  --primary-h: 47;
+  --primary-s: 100%;
+  --primary-l: 50%;
+  --primary: var(--primary-h) var(--primary-s) var(--primary-l); /* #ffc700 Vibrant Yellow */
+
+  --secondary-h: 217;
+  --secondary-s: 100%;
+  --secondary-l: 54%;
+  --secondary: var(--secondary-h) var(--secondary-s) var(--secondary-l); /* #1462ff Electric Blue */
+
+  --accent-h: 332;
+  --accent-s: 100%;
+  --accent-l: 55%;
+  --accent: var(--accent-h) var(--accent-s) var(--accent-l); /* #ff1a8c Hot Pink */
+
+  --orange-h: 24;
+  --orange-s: 100%;
+  --orange-l: 50%;
+  --orange: var(--orange-h) var(--orange-s) var(--orange-l); /* #ff6600 Bright Orange */
+
+  --green-h: 142;
+  --green-s: 76%;
+  --green-l: 45%;
+  --green: var(--green-h) var(--green-s) var(--green-l); /* #1cc253 Vibrant Green */
+
+  --purple-h: 271;
+  --purple-s: 100%;
+  --purple-l: 60%;
+  --purple: var(--purple-h) var(--purple-s) var(--purple-l); /* #a333ff Psychedelic Purple */
+
+  /* Layout and Sizing Tokens */
+  --border-width: 4px;
+  --shadow-offset: 4px;
+  --shadow-offset-hover: 8px;
+  --radius: 0px; /* Purist square corners by default, 4px/8px custom */
+
+  /* Typography */
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  
+  --transition-fast: 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  /* HSL Palette (Dark Mode) */
+  --bg-h: 240;
+  --bg-s: 10%;
+  --bg-l: 6%;
+  --background: var(--bg-h) var(--bg-s) var(--bg-l); /* #0f0f11 Deep Night */
+
+  --fg-h: 0;
+  --fg-s: 0%;
+  --fg-l: 98%;
+  --foreground: var(--fg-h) var(--fg-s) var(--fg-l); /* #fafafa */
+
+  --border-h: 0;
+  --border-s: 0%;
+  --border-l: 100%;
+  --border: var(--border-h) var(--border-s) var(--border-l); /* #ffffff High contrast */
+
+  /* Slightly adjusted for contrast against dark background */
+  --primary-h: 47;
+  --primary-s: 100%;
+  --primary-l: 50%; /* Remains vibrant yellow */
+
+  --secondary-h: 217;
+  --secondary-s: 100%;
+  --secondary-l: 65%; /* Softened slightly for readability */
+
+  --accent-h: 332;
+  --accent-s: 100%;
+  --accent-l: 62%;
+
+  --orange-h: 24;
+  --orange-s: 100%;
+  --orange-l: 58%;
+
+  --green-h: 142;
+  --green-s: 76%;
+  --green-l: 52%;
+
+  --purple-h: 271;
+  --purple-s: 100%;
+  --purple-l: 68%;
+}
+
+/* ==========================================
+   CSS BASE & RESET
+   ========================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* Custom Text Selection */
+::selection {
+  background-color: hsl(var(--primary));
+  color: #000000;
+}
+.dark ::selection {
+  background-color: hsl(var(--accent));
+  color: #ffffff;
+}
+
+/* ==========================================
+   TYPOGRAPHY
+   ========================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1.1;
+  color: hsl(var(--foreground));
+  margin-bottom: 0.5em;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+h4 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+p {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.125rem;
+  margin-bottom: 1.25rem;
+  color: hsl(var(--foreground) / 0.85);
+}
+
+strong {
+  font-weight: 700;
+}
+
+code {
+  font-family: monospace;
+  background-color: hsl(var(--foreground) / 0.1);
+  padding: 0.2em 0.4em;
+  border-radius: 2px;
+  font-size: 0.9em;
+}
+
+/* ==========================================
+   CORE NEOBRUTALIST CLASSES
+   ========================================== */
+
+/* Borders */
+.neo-border {
+  border: var(--border-width) solid hsl(var(--border));
+}
+
+.neo-border-sm {
+  border: 2px solid hsl(var(--border));
+}
+
+.neo-border-lg {
+  border: 6px solid hsl(var(--border));
+}
+
+/* Hard Shadows */
+.neo-shadow {
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px hsl(var(--border));
+}
+
+.neo-shadow-sm {
+  box-shadow: 2px 2px 0px 0px hsl(var(--border));
+}
+
+.neo-shadow-lg {
+  box-shadow: 8px 8px 0px 0px hsl(var(--border));
+}
+
+/* Hover Shadows & Interactions */
+.neo-shadow-hover {
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.neo-shadow-hover:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-offset-hover) var(--shadow-offset-hover) 0px 0px hsl(var(--border));
+}
+
+.neo-shadow-hover:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px hsl(var(--border));
+}
+
+/* ==========================================
+   COMPONENT CLASSES
+   ========================================== */
+
+/* Cards */
+.neo-card {
+  background-color: hsl(var(--background));
+  border: var(--border-width) solid hsl(var(--border));
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px hsl(var(--border));
+  padding: 2rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.neo-card.interactive:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-offset-hover) var(--shadow-offset-hover) 0px 0px hsl(var(--border));
+}
+
+.neo-card.interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px hsl(var(--border));
+}
+
+/* Card Header Stripes (Decorative) */
+.neo-card-stripe-primary::before,
+.neo-card-stripe-secondary::before,
+.neo-card-stripe-accent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  border-bottom: var(--border-width) solid hsl(var(--border));
+}
+
+.neo-card-stripe-primary::before { background-color: hsl(var(--primary)); }
+.neo-card-stripe-secondary::before { background-color: hsl(var(--secondary)); }
+.neo-card-stripe-accent::before { background-color: hsl(var(--accent)); }
+
+.neo-card-stripe-primary,
+.neo-card-stripe-secondary,
+.neo-card-stripe-accent {
+  padding-top: 2.75rem;
+}
+
+/* Buttons */
+.neo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  padding: 0.75rem 1.75rem;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  border: var(--border-width) solid hsl(var(--border));
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px hsl(var(--border));
+  cursor: pointer;
+  user-select: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-normal);
+  text-decoration: none;
+}
+
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px hsl(var(--border));
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px hsl(var(--border));
+}
+
+/* Button Variants */
+.neo-btn-primary {
+  background-color: hsl(var(--primary));
+  color: #000000;
+}
+.neo-btn-primary:hover {
+  background-color: hsl(var(--primary-h) var(--primary-s) calc(var(--primary-l) + 5%));
+}
+
+.neo-btn-secondary {
+  background-color: hsl(var(--secondary));
+  color: #ffffff;
+}
+.neo-btn-secondary:hover {
+  background-color: hsl(var(--secondary-h) var(--secondary-s) calc(var(--secondary-l) + 5%));
+}
+
+.neo-btn-accent {
+  background-color: hsl(var(--accent));
+  color: #ffffff;
+}
+.neo-btn-accent:hover {
+  background-color: hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) + 5%));
+}
+
+/* Badges */
+.neo-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid hsl(var(--border));
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  box-shadow: 2px 2px 0px 0px hsl(var(--border));
+  white-space: nowrap;
+}
+
+.neo-badge-primary {
+  background-color: hsl(var(--primary));
+  color: #000000;
+}
+
+.neo-badge-secondary {
+  background-color: hsl(var(--secondary));
+  color: #ffffff;
+}
+
+.neo-badge-accent {
+  background-color: hsl(var(--accent));
+  color: #ffffff;
+}
+
+.neo-badge-orange {
+  background-color: hsl(var(--orange));
+  color: #ffffff;
+}
+
+.neo-badge-green {
+  background-color: hsl(var(--green));
+  color: #ffffff;
+}
+
+.neo-badge-purple {
+  background-color: hsl(var(--purple));
+  color: #ffffff;
+}
+
+/* Inputs & Form Controls */
+.neo-input {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  padding: 0.75rem 1rem;
+  border: var(--border-width) solid hsl(var(--border));
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  outline: none;
+  transition: box-shadow var(--transition-fast), background-color var(--transition-normal);
+}
+
+.neo-input:focus {
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px hsl(var(--primary));
+  background-color: hsl(var(--background));
+}
+
+.neo-label {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+/* Neobrutalist Dividers */
+.neo-divider {
+  border: none;
+  height: var(--border-width);
+  background-color: hsl(var(--border));
+  margin: 2rem 0;
+}
+
+.neo-divider-dashed {
+  border: none;
+  border-top: var(--border-width) dashed hsl(var(--border));
+  margin: 2rem 0;
+}
+
+/* ==========================================
+   UTILITY & COLOR CLASSES
+   ========================================== */
+
+/* Color background utilities with correct text colors */
+.bg-primary { background-color: hsl(var(--primary)); color: #000000; }
+.bg-secondary { background-color: hsl(var(--secondary)); color: #ffffff; }
+.bg-accent { background-color: hsl(var(--accent)); color: #ffffff; }
+.bg-orange { background-color: hsl(var(--orange)); color: #ffffff; }
+.bg-green { background-color: hsl(var(--green)); color: #ffffff; }
+.bg-purple { background-color: hsl(var(--purple)); color: #ffffff; }
+
+/* Grid & Layout helpers */
+.neo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+/* Neobrutalist sticker/pin effect */
+.neo-pin {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: hsl(var(--border));
+  border: 2px solid hsl(var(--background));
+  box-shadow: 1px 1px 0px 0px rgba(0,0,0,0.5);
+  top: 12px;
+  right: 12px;
+}
+
+/* ==========================================
+   EXTRA UTILITY CLASSES (LAYOUT & SPACING)
+   ========================================== */
+
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.flex-col { flex-direction: column; }
+.flex-row { flex-direction: row; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+.gap-12 { gap: 3rem; }
+.gap-16 { gap: 4rem; }
+
+.p-2 { padding: 0.5rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.px-8 { padding-left: 2rem; padding-right: 2rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+.py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+.py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+
+.m-auto { margin: auto; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-8 { margin-top: 2rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-12 { margin-bottom: 3rem; }
+
+.relative { position: relative; }
+.absolute { position: absolute; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.max-w-container { width: 100%; max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.font-display { font-family: var(--font-display); }
+.font-sans { font-family: var(--font-sans); }
+
+.hidden { display: none; }
+.block { display: block; }
+.overflow-hidden { overflow: hidden; }
+.cursor-pointer { cursor: pointer; }
+
+@media (min-width: 768px) {
+  .md-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md-flex-row { flex-direction: row; }
+}
+
+@media (min-width: 1024px) {
+  .lg-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg-grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Ticker Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.marquee-content {
+  display: inline-flex;
+  animation: marquee 25s linear infinite;
+  width: max-content;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
