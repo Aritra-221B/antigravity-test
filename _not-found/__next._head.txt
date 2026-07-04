@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[97367,["/_next/static/chunks/158myu8e_yme3.js"],"ViewportBoundary"]
+3:I[97367,["/_next/static/chunks/158myu8e_yme3.js"],"MetadataBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L2",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L3",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Google I/O 2026: The Future Is Agentic"}],["$","meta","1",{"name":"description","content":"Official developer hub for Google I/O 2026. Explore Gemini 3.5 models, Android 17 Cinnamon Bun, WebMCP standards, and deploy agents in the Antigravity 2.0 Sandbox."}]]}]}]}],null]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"uDY7YK4Q6oB4yTT4ZBXqg"}
